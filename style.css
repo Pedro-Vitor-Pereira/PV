@@ -1,0 +1,1259 @@
+/*--------------------------------------------------------------
+1. RESET E CONFIGURAÇÕES GERAIS
+--------------------------------------------------------------*/
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Ajuste para o scroll não parar embaixo do header */
+#inicio,
+#sobre,
+#skills,
+#projects-timeline,
+#contato {
+  scroll-margin-top: 12vh; /* Isso empurra a seção 12% da tela para baixo ao clicar no link */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: #232741;
+  position: relative;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+a {
+  color: #fff;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+/*--------------------------------------------------------------
+2. PLANO DE FUNDO (PARTICLES) E LOADING (WELCOME)
+--------------------------------------------------------------*/
+#particles-js {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -1;
+  background-color: #000000;
+}
+
+#welcome-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* Acima de tudo durante o load */
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.fade-in-text {
+  color: white;
+  font-size: 3rem;
+  font-family: "Andale Mono", monospace;
+  opacity: 0;
+  animation: fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-out-text {
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/*--------------------------------------------------------------
+3. ESTRUTURA GLOBAL DO PORTFÓLIO
+--------------------------------------------------------------*/
+#portfolio-content {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.5s ease-in-out;
+  position: relative;
+  z-index: 10; /* Garante que o texto e botões fiquem na frente */
+  width: 100%;
+  background: transparent;
+}
+
+.show-portfolio {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+main {
+  min-height: calc(100vh - 8vh);
+  padding-top: 10vh;
+  padding-bottom: 2vh;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: sans-serif;
+}
+
+/*--------------------------------------------------------------
+4. HEADER E MENU
+--------------------------------------------------------------*/
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8vh;
+  z-index: 500;
+  background-color: rgba(35, 35, 46, 0.777);
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  height: 100%;
+}
+
+.logo {
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+}
+
+.nav-list li {
+  letter-spacing: 3px;
+  margin-left: 32px;
+}
+
+/* MENU MOBILE */
+.mobile-menu {
+  display: none;
+  cursor: pointer;
+}
+
+.mobile-menu div {
+  width: 32px;
+  height: 2px;
+  background: #fff;
+  margin: 8px;
+  transition: 0.3s;
+}
+
+@media (max-width: 999px) {
+  .nav-list {
+    position: absolute;
+    top: 8vh;
+    right: 0;
+    width: 50vw;
+    height: 92vh;
+    background: #23232e;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in;
+  }
+  .nav-list li {
+    margin-left: 0;
+    opacity: 0;
+  }
+  .mobile-menu {
+    display: block;
+  }
+}
+
+.nav-list.active {
+  transform: translateX(0);
+}
+
+.mobile-menu.active .line1 {
+  transform: rotate(-45deg) translate(-8px, 8px);
+}
+.mobile-menu.active .line2 {
+  opacity: 0;
+}
+.mobile-menu.active .line3 {
+  transform: rotate(45deg) translate(-5px, -7px);
+}
+
+@keyframes navLinkFade {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/*--------------------------------------------------------------
+5. SEÇÃO: INÍCIO (HERO)
+--------------------------------------------------------------*/
+.section-container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  text-align: left;
+}
+
+#inicio h1 {
+  color: #8e9fff;
+  font-family: "Andale Mono", monospace;
+  font-size: 20px;
+}
+
+.highlight-name {
+  background: linear-gradient(
+    to right,
+    #008baa,
+    #7e42a7,
+    #6600c5,
+    #6070fd,
+    #2a46ff,
+    #0099ff,
+    #008ead
+  );
+  background-size: 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: animate-gradient 2.5s linear infinite;
+}
+
+.frase-instigante {
+  background: linear-gradient(
+    to right,
+    #008baa,
+    #ad87c6,
+    #9760cb,
+    #6070fd,
+    #7081f1,
+    #0099ff,
+    #008ead
+  );
+  background-size: 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: animate-gradient 2.5s linear infinite;
+  font-family: "Andale Mono", monospace;
+  font-size: 25px;
+}
+
+@keyframes animate-gradient {
+  to {
+    background-position: 200%;
+  }
+}
+
+/* EFEITO TYPEWRITER */
+.typing-container {
+  margin-top: 15px;
+  font-family: "Andale Mono", monospace;
+  font-size: 22px;
+  color: #fff;
+}
+
+#typewriter {
+  color: #6070fd;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(96, 112, 253, 0.5);
+}
+
+.cursor {
+  display: inline-block;
+  width: 3px;
+  background-color: #6070fd;
+  margin-left: 5px;
+  animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/*--------------------------------------------------------------
+6. SEÇÃO: SOBRE (INFO CARDS)
+--------------------------------------------------------------*/
+.info-section {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 80%;
+  margin-top: 100px;
+}
+
+.section-title {
+  font-size: 40px;
+  font-weight: 700;
+  font-family: "Andale Mono", monospace;
+}
+
+.info-cards {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  margin-top: 30px;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  width: auto;
+  height: 40vh;
+  overflow: hidden;
+  border: 1px solid gray;
+  background-color: #0800203c;
+  border-radius: 20px;
+  transition: 0.5s;
+}
+
+.card h1 {
+  position: absolute;
+  margin: 0;
+  bottom: 40%;
+  left: 5%;
+  font-size: 22px;
+  z-index: 1;
+  color: lightgray;
+  font-family: "Andale Mono", monospace;
+}
+
+.card p {
+  position: absolute;
+  bottom: 3%;
+  left: 5%;
+  z-index: 1;
+  max-width: 300px;
+  color: gray;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.card img {
+  width: 90%;
+  height: 50%;
+  object-fit: cover;
+}
+
+.globe-card {
+  margin-top: 100px;
+}
+
+.card button {
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  padding: 10px 25px;
+  border: 1px solid gray;
+  background-color: #0f1217;
+  color: gray;
+  border-radius: 20px;
+  box-shadow: 0 0 5px lightgray;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card button:hover {
+  box-shadow: 0 0 15px lightgray;
+  opacity: 0.7;
+}
+
+.card:hover {
+  box-shadow: 0 0 15px rgb(211, 211, 211);
+}
+
+/* REGRAS DE ORGANIZAÇÃO DOS CARDS */
+.card:nth-child(3) {
+  grid-row: span 2;
+  height: 83vh; /* O card vertical que ocupa 2 espaços */
+}
+.card:nth-child(3) p {
+  bottom: 12%;
+}
+.card:nth-child(3) h1 {
+  bottom: 21%;
+}
+.card:nth-child(4) {
+  grid-column: span 2; /* O card horizontal que ocupa 2 espaços */
+}
+.card:nth-child(4) p {
+  max-width: 650px;
+}
+.card:nth-child(4) h1 {
+  bottom: 35%;
+}
+
+/*--------------------------------------------------------------
+7. SEÇÃO: SKILLS
+--------------------------------------------------------------*/
+.skills-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.skill {
+  list-style: none;
+  width: 500px;
+  margin: 60px auto;
+  background-color: #50505069;
+  border-radius: 35px;
+  color: #fff;
+  padding: 20px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+}
+
+.skill h3 {
+  margin: 5px;
+}
+.skill li {
+  margin: 20px;
+  padding: 10px;
+}
+
+.bar {
+  background: #353b48;
+  display: block;
+  height: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.bar:hover {
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.bar span {
+  height: 20px;
+  float: left;
+  background: linear-gradient(
+    135deg,
+    rgb(136, 136, 136) 0%,
+    rgb(255, 255, 255) 100%
+  );
+}
+
+.html {
+  width: 90%;
+  animation: html 3s;
+}
+.css {
+  width: 70%;
+  animation: css 3s;
+}
+.php {
+  width: 45%;
+  animation: php 3s;
+}
+.javascript {
+  width: 60%;
+  animation: javascript 3s;
+}
+
+@keyframes html {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 90%;
+  }
+}
+@keyframes css {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 70%;
+  }
+}
+@keyframes php {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 45%;
+  }
+}
+@keyframes javascript {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 60%;
+  }
+}
+
+.skills-box {
+  width: 100%;
+  min-height: 90vh;
+  height: auto;
+  position: relative;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  mix-blend-mode: lighten;
+  opacity: 0.7;
+}
+
+.skills-image {
+  width: 70%;
+  mix-blend-mode: difference;
+  margin-right: 50px;
+  opacity: 30%;
+}
+
+.Designer {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  top: 25%;
+  left: 5%;
+  max-width: 300px;
+}
+
+.Designer h1 {
+  font-size: 50px;
+  display: flex;
+  align-items: center;
+}
+.Designer p {
+  line-height: 23px;
+}
+
+.coder {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  top: 25%;
+  right: 5%;
+  max-width: 300px;
+}
+
+.coder h1 {
+  font-size: 50px;
+  display: flex;
+  align-items: center;
+}
+.coder p {
+  line-height: 23px;
+}
+.coder-text {
+  font-size: 50px;
+}
+
+/* SLIDER SKILLS */
+.slider {
+  position: absolute;
+  bottom: 5%;
+  right: 20%;
+  width: 60%;
+  height: var(--height);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 5% 95%, transparent);
+  mix-blend-mode: difference;
+  opacity: 0.7;
+}
+
+.slider .list {
+  display: flex;
+  width: 100%;
+  min-width: calc(var(--width) * var(--quantity));
+  position: relative;
+}
+
+.slider .list .item {
+  width: var(--width);
+  height: var(--height);
+  position: absolute;
+  left: 100%;
+  will-change: transform;
+  transition: filter 0.5s;
+  animation-delay: calc(
+    (10s / var(--quantity)) * (var(--position) - 1) - 10s
+  ) !important;
+}
+
+.slider .list .item img {
+  width: 100%;
+}
+
+@keyframes autoRun {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-200%);
+  }
+}
+
+.slider:hover .item {
+  animation-play-state: paused !important;
+  filter: grayscale(1);
+}
+.slider .item:hover {
+  filter: grayscale(0);
+}
+
+/*--------------------------------------------------------------
+8. SEÇÃO: TIMELINE (PROJETOS)
+--------------------------------------------------------------*/
+.timeline-section {
+  padding: 100px 20px;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.timeline {
+  position: relative;
+  margin: 50px auto;
+  padding: 40px 0;
+  width: 100%;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, #008baa, #6070fd, transparent);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  margin-bottom: 60px;
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 0;
+}
+
+.timeline-item:nth-child(even) {
+  justify-content: flex-start;
+}
+
+.timeline-title {
+  font-size: 40px;
+  font-weight: 700;
+  font-family: "Andale Mono", monospace;
+  text-align: center;
+}
+
+.timeline-content {
+  width: 45%;
+  padding: 30px;
+  background: rgba(8, 0, 32, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  transition: 0.4s;
+}
+
+.timeline-content:hover {
+  border-color: #6070fd;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(96, 112, 253, 0.2);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  width: 15px;
+  height: 15px;
+  background: #6070fd;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 15px #6070fd;
+  z-index: 2;
+}
+
+.timeline-date {
+  position: absolute;
+  left: 50%;
+  top: 25px;
+  transform: translateX(-50%);
+  font-weight: bold;
+  color: #8e9fff;
+  font-family: "Andale Mono", monospace;
+  background: #232741;
+  padding: 5px 15px;
+  border-radius: 15px;
+  z-index: 1;
+  margin-top: -40px;
+}
+
+.timeline-content h3 {
+  color: #fff;
+  margin-bottom: 10px;
+  font-family: "Andale Mono", monospace;
+}
+.timeline-content p {
+  color: gray;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.timeline-btn {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 12px;
+  color: #6070fd;
+  border: 1px solid #6070fd;
+  padding: 5px 15px;
+  border-radius: 10px;
+}
+
+.timeline-btn:hover {
+  background: #6070fd;
+  color: white;
+}
+
+/*--------------------------------------------------------------
+9. RODAPÉ (FOOTER)
+--------------------------------------------------------------*/
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 500;
+  background-color: rgba(35, 35, 46, 0.777);
+  color: #fff;
+  padding: 1.5rem 0 1rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.footer-section {
+  flex: 1;
+  margin-bottom: 1rem;
+  min-width: 200px;
+}
+.footer-section h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+.footer-section p,
+.footer-section ul li a {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.footer-section ul {
+  list-style: none;
+}
+.social-icons {
+  display: flex;
+  gap: 10px;
+}
+.social-icons a {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+/*--------------------------------------------------------------
+X. SEÇÃO DE CONTATO (TEMA TERMINAL)
+--------------------------------------------------------------*/
+.contact-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 140px auto 200px auto;
+  padding: 0 20px;
+}
+
+.contact-section h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 42px;
+  font-family: "Andale Mono", monospace;
+}
+
+.contact-terminal {
+  background-color: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  font-family: "Andale Mono", monospace;
+}
+
+.terminal-header {
+  background-color: #161b22;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #30363d;
+}
+
+.terminal-header .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.red {
+  background: #ff5f56;
+}
+.yellow {
+  background: #ffbd2e;
+}
+.green {
+  background: #27c93f;
+}
+
+.terminal-header p {
+  color: #8b949e;
+  font-size: 13px;
+  margin-left: 10px;
+}
+
+.terminal-body {
+  padding: 20px 20px 20px 15px;
+  color: #e6edf3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.line {
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+.indent {
+  margin-left: 15px;
+}
+
+.keyword {
+  color: #ff7b72;
+}
+.variable {
+  color: #79c0ff;
+}
+.property {
+  color: #7ee787;
+}
+.comment {
+  color: #8b949e;
+  font-style: italic;
+}
+
+.terminal-body input,
+.terminal-body textarea {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #a5d6ff;
+  font-family: inherit;
+  font-size: 16px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.terminal-body input::placeholder,
+.terminal-body textarea::placeholder {
+  color: #484f58;
+}
+
+.terminal-body textarea {
+  height: 100px;
+  resize: none;
+  margin-top: 5px;
+}
+
+.terminal-btn {
+  align-self: flex-start;
+  margin-top: 20px;
+  background: #238636;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.terminal-btn:hover {
+  background: #2ea043;
+  transform: scale(1.05);
+}
+
+/*--------------------------------------------------------------
+ESTILO DO POP-UP
+--------------------------------------------------------------*/
+.popup-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: none; /* Escondido por padrão */
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.popup-content {
+  background: #161b22;
+  border: 1px solid #30363d;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  max-width: 400px;
+  font-family: "Andale Mono", monospace;
+}
+
+.popup-content i {
+  font-size: 60px;
+  color: #27c93f;
+  margin-bottom: 20px;
+}
+
+.popup-content h2 {
+  color: #fff;
+  margin-bottom: 10px;
+}
+.popup-content p {
+  color: #8b949e;
+  margin-bottom: 25px;
+}
+
+.popup-content button {
+  background: #238636;
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.popup-content button:hover {
+  background: #2ea043;
+}
+
+/*--------------------------------------------------------------
+10. TRAVA GLOBAL E RESPONSIVIDADE DEFINITIVA
+--------------------------------------------------------------*/
+
+/* Impede qualquer elemento de vazar para fora da tela */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+/* Garante que todos os containers principais respeitem a largura da tela */
+#portfolio-content,
+main,
+section,
+footer {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/*--------------------------------------------------------------
+15. FIX FINAL: RESPONSIVIDADE ULTRA (MOBILE & TABLET)
+--------------------------------------------------------------*/
+
+/* Trava global contra vazamento lateral */
+html,
+body {
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  /* 1. Reset de Containers */
+  .section-container,
+  .info-section,
+  .skills-section,
+  .timeline-section,
+  .contact-section {
+    width: 100% !important;
+    padding: 40px 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Timeline: Alinhamento Lateral Único (Resolvendo Imagem 3 e 4) */
+  .timeline::before {
+    left: 20px !important; /* Move a linha azul para a esquerda */
+    transform: none !important;
+  }
+
+  .timeline-item {
+    width: 100% !important;
+    justify-content: flex-start !important; /* Alinha tudo à esquerda */
+    padding-left: 50px !important; /* Espaço para não bater na linha */
+    margin-bottom: 40px !important;
+  }
+
+  /* Força os itens que seriam da direita a ficarem na esquerda também */
+  .timeline-item:nth-child(even) {
+    justify-content: flex-start !important;
+  }
+
+  .timeline-dot {
+    left: 20px !important;
+    transform: translateX(-50%) !important;
+    top: 25px !important;
+  }
+
+  .timeline-date {
+    position: static !important;
+    display: inline-block !important;
+    margin-bottom: 10px !important;
+    transform: none !important;
+    font-size: 14px !important;
+    padding: 4px 12px !important;
+  }
+
+  .timeline-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 20px !important;
+    text-align: left !important;
+  }
+
+  /* 3. Cards "Hello" (Resolvendo Imagem 1) */
+  .info-cards {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  .card {
+    width: 100% !important;
+    height: auto !important;
+    min-height: unset !important;
+    padding: 25px !important;
+    display: block !important; /* Empilha o conteúdo naturalmente */
+  }
+
+  /* Remove o posicionamento que jogava o texto pro lado */
+  .card h1,
+  .card p,
+  .card img {
+    position: static !important;
+    text-align: left !important;
+    width: 100% !important;
+    margin-bottom: 15px !important;
+  }
+
+  .card img {
+    max-width: 100px !important;
+    height: auto !important;
+    margin: 10px 0 !important;
+    display: block !important;
+  }
+
+  /* 4. Skills: Designer e Coder (Resolvendo Imagem 2) */
+  .skills-box {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .skills-image {
+    width: 160px !important; /* Ajuste do tamanho do cérebro */
+    height: auto !important;
+    margin: 0 auto 30px auto !important;
+    position: static !important;
+    display: block !important;
+  }
+
+  /* Formatação dos blocos Designer e Coder */
+  .Designer,
+  .coder {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 40px !important;
+    padding: 0 10px !important;
+    transform: none !important;
+  }
+
+  .Designer h1,
+  .coder h1 {
+    font-size: 32px !important;
+    justify-content: center !important;
+    margin-bottom: 10px !important;
+  }
+
+  .Designer p,
+  .coder p {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: #8b949e !important;
+  }
+
+  /* Gráfico de Skills Bars */
+  .skill {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 20px 0 !important;
+  }
+
+  /* 5. Slider de Logos */
+  .slider {
+    position: relative !important;
+    width: 100% !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin-top: 30px !important;
+  }
+}
+
+/* 11. AJUSTE FINAL PARA REVEAL (Evita que o transform empurre a tela) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px); /* Valor reduzido */
+  transition: all 0.6s ease;
+  max-width: 100%;
+}
+
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   FIX DEFINITIVO DE SCROLL
+========================= */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+section,
+main {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Evita bug de 100vh */
+.fullscreen,
+.hero,
+.section-full {
+  min-height: 100vh;
+  height: auto;
+}
+
+section {
+  overflow-y: hidden;
+}
+
+.skills-section,
+.info-section,
+.timeline-section {
+  overflow: hidden;
+}
